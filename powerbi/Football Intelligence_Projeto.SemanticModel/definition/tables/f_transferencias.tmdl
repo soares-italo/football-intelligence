@@ -1,0 +1,126 @@
+table f_transferencias
+	lineageTag: 9adeba68-c045-4d27-8456-25589850691a
+
+	column transfer_id
+		dataType: string
+		lineageTag: fb4fad6a-4a45-4e1a-929a-2cd7cb580036
+		summarizeBy: none
+		sourceColumn: transfer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fe6e48e3-f0a0-44cd-9abf-a31cbafc14b8
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5527b195-94d3-464c-b73a-8b33d21985b3
+		summarizeBy: sum
+		sourceColumn: data_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_season
+		dataType: string
+		lineageTag: 736001a2-5e81-4894-940f-0dc335e64ce0
+		summarizeBy: none
+		sourceColumn: transfer_season
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c1bb89df-da05-41e6-87b0-7d616be44cae
+		summarizeBy: sum
+		sourceColumn: from_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 83f34f2a-7087-40ca-be50-9ee5192c025f
+		summarizeBy: sum
+		sourceColumn: to_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_fee
+		dataType: double
+		lineageTag: 919f5f79-fd81-4bb9-a785-3d660eb6b2fe
+		summarizeBy: sum
+		sourceColumn: transfer_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_value_in_eur
+		dataType: double
+		lineageTag: af086b98-2285-4827-a43f-d6098719d8cf
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_transferencia_disponivel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a1bafd1c-5e30-4065-baa1-2ecbeed8a850
+		summarizeBy: none
+		sourceColumn: valor_transferencia_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column possui_inconsistencia
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 26814dac-3fc8-4984-851b-314a23be20f3
+		summarizeBy: none
+		sourceColumn: possui_inconsistencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column registro_valido_financeiro
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 13a6be1b-6303-49f0-933f-9f70b23e5d00
+		summarizeBy: none
+		sourceColumn: registro_valido_financeiro
+
+		annotation SummarizationSetBy = Automatic
+
+	column transferencia_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ee700861-77a1-4682-8df7-a15bac677095
+		summarizeBy: none
+		sourceColumn: transferencia_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition f_transferencias = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_transferencias = Fonte{[Schema="analytics",Item="vw_transferencias"]}[Data]
+				in
+				    analytics_vw_transferencias
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,131 @@
+table d_equipes
+	lineageTag: 8dab5da4-13e7-4380-8ffc-18ef887daea5
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c7dcec3-090b-4a52-b72d-ea9f6dbfecec
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_name
+		dataType: string
+		lineageTag: ee1078de-c8f9-483e-bbc4-351b5e935d23
+		summarizeBy: none
+		sourceColumn: team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_equipe
+		dataType: string
+		lineageTag: 43d73a01-2d03-4fc5-bee3-a97565c797e6
+		summarizeBy: none
+		sourceColumn: tipo_equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_cadastro
+		dataType: string
+		lineageTag: 7f0ee8f6-0229-44ff-a155-d79fbf72f9e7
+		summarizeBy: none
+		sourceColumn: origem_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column cadastro_completo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d486a85-5acd-446d-a35b-084388752ce3
+		summarizeBy: none
+		sourceColumn: cadastro_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_especial
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dbde38fd-dda9-438a-9bca-df01a43b82d1
+		summarizeBy: none
+		sourceColumn: situacao_especial
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_carreira
+		dataType: string
+		lineageTag: 1a5e0b21-1bb0-4571-bd8b-ac6963c5e862
+		summarizeBy: none
+		sourceColumn: situacao_carreira
+
+		annotation SummarizationSetBy = Automatic
+
+	column domestic_competition_id
+		dataType: string
+		lineageTag: 6d2b8e3c-c4ba-40ed-9e35-63aea290bae8
+		summarizeBy: none
+		sourceColumn: domestic_competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column squad_size
+		dataType: double
+		lineageTag: e73eb5e2-4a5f-40bd-9f44-44dfdd3febb7
+		summarizeBy: none
+		sourceColumn: squad_size
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_age
+		dataType: double
+		lineageTag: 5afd3dad-e24e-4f19-ae70-a131df45b99c
+		summarizeBy: none
+		sourceColumn: average_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stadium_name
+		dataType: string
+		lineageTag: c6de2266-cfe5-4abf-8df9-4af719894190
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_seats
+		dataType: double
+		lineageTag: ccda8f82-b2b0-4a58-966e-9ab9d32d4e0c
+		summarizeBy: none
+		sourceColumn: stadium_seats
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column idade_media_original
+		dataType: double
+		lineageTag: 76e6cbfd-4447-44da-b82b-aebe28a15f19
+		summarizeBy: none
+		sourceColumn: idade_media_original
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition d_equipes = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    gold_dim_equipes = Fonte{[Schema="gold",Item="dim_equipes"]}[Data]
+				in
+				    gold_dim_equipes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

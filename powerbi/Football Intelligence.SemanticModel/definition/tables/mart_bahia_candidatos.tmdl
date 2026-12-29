@@ -1,0 +1,246 @@
+table mart_bahia_candidatos
+	lineageTag: 4f007c78-19ab-46e5-afe2-1785cc4c2aea
+
+	column ranking_cenario_v2
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d7ce19b-a488-4b20-8152-c2b38bb1240b
+		summarizeBy: sum
+		sourceColumn: ranking_cenario_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f244f59b-a0b6-442b-8de3-367e2f6d1ecf
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: c2efaa42-b66c-4ac2-bef2-a1d697807dd9
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column idade
+		dataType: double
+		lineageTag: fe714783-906b-458e-90a5-368abe75117c
+		summarizeBy: sum
+		sourceColumn: idade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equipe_atual
+		dataType: string
+		lineageTag: 7e26f71b-74b8-48f5-954f-38b397e2ffe5
+		summarizeBy: none
+		sourceColumn: equipe_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: 26f57442-b175-4315-99f3-081c28831dda
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_position
+		dataType: string
+		lineageTag: 43a584c3-71ac-41c2-a2a1-ca25d2506bf2
+		summarizeBy: none
+		sourceColumn: sub_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column foot
+		dataType: string
+		lineageTag: d3a67085-5e87-4af2-8db1-c1d27f620923
+		summarizeBy: none
+		sourceColumn: foot
+
+		annotation SummarizationSetBy = Automatic
+
+	column principal_liga
+		dataType: string
+		lineageTag: 011db90b-b158-4ccf-aea4-4ebdc8ecc7ba
+		summarizeBy: none
+		sourceColumn: principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais_principal_liga
+		dataType: string
+		lineageTag: 352089b8-51b5-4d0a-b068-06cbf6a53345
+		summarizeBy: none
+		sourceColumn: pais_principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+	column partidas_ligas
+		dataType: double
+		lineageTag: 16d99328-3f02-4835-a53b-935ffc033b04
+		summarizeBy: sum
+		sourceColumn: partidas_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minutos_ligas
+		dataType: double
+		lineageTag: 4034134b-1423-4505-8bb9-708400b2dada
+		summarizeBy: sum
+		sourceColumn: minutos_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_ligas
+		dataType: double
+		lineageTag: 6c1b1337-0566-4b37-8d6a-8f303de3e223
+		summarizeBy: sum
+		sourceColumn: gols_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_ligas
+		dataType: double
+		lineageTag: dcb30592-d919-4d41-b0ab-88804f729d82
+		summarizeBy: sum
+		sourceColumn: assistencias_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_90_ligas
+		dataType: double
+		lineageTag: 8c85f479-a4ea-4982-b97a-5e3e264c75d9
+		summarizeBy: sum
+		sourceColumn: gols_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_90_ligas
+		dataType: double
+		lineageTag: 34369b0f-5bc3-4c95-86e0-598f84a77a9e
+		summarizeBy: sum
+		sourceColumn: assistencias_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column participacoes_gols_90_ligas
+		dataType: double
+		lineageTag: c3bacd64-6cad-4d45-b179-381467449b49
+		summarizeBy: sum
+		sourceColumn: participacoes_gols_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cobertura_ligas_pct
+		dataType: double
+		lineageTag: 90f6e36e-7d86-4411-8bc1-0956b36b2234
+		summarizeBy: sum
+		sourceColumn: cobertura_ligas_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ultimo_valor_mercado_eur
+		dataType: double
+		lineageTag: 3d8ee62f-a920-4565-a220-522cd1c80380
+		summarizeBy: sum
+		sourceColumn: ultimo_valor_mercado_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_ultimo_valor
+		dataType: string
+		lineageTag: 6e189c84-560e-4884-9cdc-22c1d5874374
+		summarizeBy: none
+		sourceColumn: data_ultimo_valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_ofensivo_v2
+		dataType: double
+		lineageTag: bafaf735-b996-4274-8663-a6a836ea61d7
+		summarizeBy: sum
+		sourceColumn: score_ofensivo_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_mercado_v2
+		dataType: double
+		lineageTag: d19bc9ec-65f6-4d4c-a1ab-a7223cfc64fe
+		summarizeBy: sum
+		sourceColumn: score_mercado_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_custo_beneficio_v2
+		dataType: double
+		lineageTag: 4cfff909-697d-414f-bba5-932f91477042
+		summarizeBy: sum
+		sourceColumn: score_custo_beneficio_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_adequacao_v2
+		dataType: double
+		lineageTag: 90a7b8f3-654c-4618-84d4-8c7398ffc888
+		summarizeBy: sum
+		sourceColumn: score_adequacao_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_referencia
+		dataType: string
+		lineageTag: ce2570e8-a3dd-42e7-8328-91c46e6e56f9
+		summarizeBy: none
+		sourceColumn: data_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_bahia_candidatos = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_bahia_candidatos = Fonte{[Schema="analytics",Item="vw_bahia_candidatos"]}[Data]
+				in
+				    analytics_vw_bahia_candidatos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

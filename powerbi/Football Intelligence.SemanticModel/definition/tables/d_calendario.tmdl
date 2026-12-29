@@ -1,0 +1,128 @@
+table d_calendario
+	lineageTag: dffef927-c76a-4c36-ba84-01cb9bc92df8
+	dataCategory: Time
+
+	column data_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a07def56-d8cf-4cb5-a4e4-425d2ba31756
+		summarizeBy: sum
+		sourceColumn: data_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ab9d652a-85ba-4daa-85bf-13a54624cfe6
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ea76423-a7c0-4a72-958d-5153ec9b7c50
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: 7e4863c7-6bc3-4a04-9d1a-03923d4b9a1a
+		summarizeBy: none
+		sourceColumn: nome_mes
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eb1af6e-d301-45f1-a03a-33d000614f87
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d47d52d5-6a41-4bb1-9570-71a2de04dff3
+		summarizeBy: sum
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: f0eda2f9-3643-4f08-91fd-0018fd5ed1be
+		summarizeBy: sum
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 33697b05-16e0-488c-81ae-89ac232d52f6
+		summarizeBy: sum
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_dia_semana
+		dataType: string
+		lineageTag: 2aeb093b-c1dd-41ea-9fa1-fd01914c0c09
+		summarizeBy: none
+		sourceColumn: nome_dia_semana
+		sortByColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: string
+		lineageTag: 99c474d4-1790-413d-afd7-c71d1ab60700
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_de_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7d837f6a-95d6-4c4e-bf53-62fb08c5d747
+		summarizeBy: none
+		sourceColumn: fim_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_date
+		dataType: dateTime
+		isUnique
+		formatString: Long Date
+		lineageTag: b633913a-7eb2-4cb3-a85b-a5787636d7e7
+		summarizeBy: none
+		sourceColumn: data_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition d_calendario = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_calendario = Fonte{[Schema="analytics",Item="vw_calendario"]}[Data],
+				    #"Colunas Removidas" = Table.RemoveColumns(analytics_vw_calendario,{"data"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

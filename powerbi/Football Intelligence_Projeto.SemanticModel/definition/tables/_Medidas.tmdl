@@ -1,0 +1,314 @@
+table _Medidas
+	lineageTag: e946e49c-85f1-4b56-adb4-77a405d5f77f
+
+	/// Contagem distinta de d_jogadores[player_id]. Representa o total de jogadores no contexto de filtros atual.
+	measure 'Total de Jogadores' = DISTINCTCOUNT('d_jogadores'[player_id])
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: a91217a7-4e9f-4d8c-b033-526379ac319d
+
+	/// Contagem distinta de d_equipes[team_id], filtrada por tipo_equipe = "Clube". Conta exclusivamente equipes classificadas como clubes.
+	measure 'Total de Clubes' = CALCULATE(DISTINCTCOUNT('d_equipes'[team_id]), 'd_equipes'[tipo_equipe] = "Clube")
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: f2b2845f-3571-4819-bb67-22c1afe4c82d
+
+	/// Contagem distinta de d_competicoes[competition_id]. Representa o número de competições no contexto atual.
+	measure 'Total de Competições' = DISTINCTCOUNT('d_competicoes'[competition_id])
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: 2d6188a9-7f19-459a-8d2a-1085ff8ea8dd
+
+	/// Contagem distinta de f_desempenho_temporada[season]. Indica quantas temporadas distintas estão selecionadas.
+	measure 'Total de Temporadas' = DISTINCTCOUNT('f_desempenho_temporada'[season])
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: c4a7ddb0-02b7-4ba4-abbb-20227938cd4e
+
+	/// Contagem distinta de d_equipes[team_id], filtrada por tipo_equipe = "Seleção". Conta exclusivamente seleções nacionais classificadas dessa forma.
+	measure 'Total de Seleções' = CALCULATE(DISTINCTCOUNT('d_equipes'[team_id]), 'd_equipes'[tipo_equipe] = "Seleção")
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: 5e6f88d1-b9fc-4c88-8815-fef593df1826
+
+	/// Contagem distinta de f_desempenho_temporada[player_id]. Indica jogadores com registros de desempenho no contexto atual.
+	measure 'Jogadores com Desempenho' = DISTINCTCOUNT('f_desempenho_temporada'[player_id])
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: 7952a471-db7b-4e89-9d12-bc5a96234a42
+
+	/// Contagem distinta de agg_mercado[player_id] para linhas com ultimo_valor_mercado_eur preenchido. Indica jogadores com valor de mercado disponível.
+	measure 'Jogadores com Valor de Mercado' = CALCULATE(DISTINCTCOUNT('agg_mercado'[player_id]), FILTER('agg_mercado', NOT ISBLANK('agg_mercado'[ultimo_valor_mercado_eur])))
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: 18cabb4a-6a44-4ee3-85ac-aecdf74f505b
+
+	/// Contagem distinta de mart_scouting[player_id] com elegivel_scouting_v2 igual a TRUE. Indica jogadores elegíveis para scouting pela metodologia v2.
+	measure 'Jogadores Elegíveis para Scouting' = CALCULATE(DISTINCTCOUNT('mart_scouting'[player_id]), 'mart_scouting'[elegivel_scouting_v2] = TRUE())
+		formatString: #,##0
+		displayFolder: 01 - Overview
+		lineageTag: 50117333-b4c0-4438-bcbe-262979cd30f3
+
+	/// Soma de f_desempenho_temporada[aparicoes]. Representa o total de aparições agregadas no contexto atual.
+	measure 'Total de Aparições' = SUM('f_desempenho_temporada'[aparicoes])
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: d01e2fa9-a3c3-4e6d-8ae6-97b1e3155248
+
+	/// Soma de f_desempenho_temporada[minutos]. Representa o total de minutos jogados no contexto atual.
+	measure 'Total de Minutos' = SUM('f_desempenho_temporada'[minutos])
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: e8696009-b665-4887-bc53-669ac4fe630d
+
+	/// Soma de f_desempenho_temporada[gols]. Representa os gols agregados no contexto atual.
+	measure 'Total de Gols' = SUM('f_desempenho_temporada'[gols])
+		formatString: #,0
+		displayFolder: 02 - Performance
+		lineageTag: 06e7235f-0a53-444c-a938-7645d7b11b8a
+
+	/// Soma de f_desempenho_temporada[assistencias]. Representa as assistências agregadas no contexto atual.
+	measure 'Total de Assistências' = SUM('f_desempenho_temporada'[assistencias])
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: e078d446-2d7a-4a15-bd0f-59d74dc92ec7
+
+	/// Soma as medidas Total de Gols e Total de Assistências no mesmo contexto. Representa participações ofensivas totais.
+	measure 'Participações em Gols' = [Total de Gols] + [Total de Assistências]
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: 0f5bbea2-37bd-4f0d-8456-8cd35b3b4898
+
+	/// Calcula gols totais multiplicados por 90 e divididos pelos minutos totais. É uma taxa ponderada por minutos; retorna BLANK quando não há denominador válido.
+	measure 'Gols por 90' = DIVIDE([Total de Gols] * 90, [Total de Minutos])
+		formatString: 0.00
+		displayFolder: 02 - Performance
+		lineageTag: f1d1fd69-319c-486c-9f5e-3c0afadd8662
+
+	/// Calcula assistências totais multiplicadas por 90 e divididas pelos minutos totais. É uma taxa ponderada por minutos; retorna BLANK quando não há denominador válido.
+	measure 'Assistências por 90' = DIVIDE([Total de Assistências] * 90, [Total de Minutos])
+		formatString: 0.00
+		displayFolder: 02 - Performance
+		lineageTag: 2bbaf615-525c-4742-b322-d678f89234c7
+
+	/// Calcula participações em gols totais multiplicadas por 90 e divididas pelos minutos totais. É uma taxa ponderada por minutos; retorna BLANK quando não há denominador válido.
+	measure 'Participações em Gols por 90' = DIVIDE([Participações em Gols] * 90, [Total de Minutos])
+		formatString: 0.00
+		displayFolder: 02 - Performance
+		lineageTag: a8d41111-0c03-4c72-958c-2eaae577881e
+
+	/// Soma de f_desempenho_temporada[amarelos]. Representa cartões amarelos agregados no contexto atual.
+	measure 'Total de Cartões Amarelos' = SUM('f_desempenho_temporada'[amarelos])
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: fd515411-2aaa-4f1c-955b-c547a6553f17
+
+	/// Soma de f_desempenho_temporada[vermelhos]. Representa cartões vermelhos agregados no contexto atual.
+	measure 'Total de Cartões Vermelhos' = SUM('f_desempenho_temporada'[vermelhos])
+		formatString: #,##0
+		displayFolder: 02 - Performance
+		lineageTag: 46129793-8fdb-45f6-9c61-ad5b841e3567
+
+	/// Soma ultimo_valor_mercado_eur em agg_mercado, que contém a avaliação mais recente disponível por jogador. Representa um snapshot agregado, com datas de referência potencialmente diferentes; não é patrimônio em uma data única nem série histórica filtrável pelo calendário.
+	measure 'Valor de Mercado Total' = SUM('agg_mercado'[ultimo_valor_mercado_eur])
+		formatString: € #,##0.00
+		displayFolder: 03 - Market Intelligence
+		lineageTag: c9f6db12-07ff-4b78-bd3e-cde1ad9e0195
+
+	/// Média de ultimo_valor_mercado_eur em agg_mercado, ignorando valores em branco. Representa a avaliação atual média por jogador no contexto; as datas de referência podem variar.
+	measure 'Valor de Mercado Médio' = AVERAGE('agg_mercado'[ultimo_valor_mercado_eur])
+		formatString: € #,##0.00
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 8bced8c6-e92e-451a-a1f7-2744ad081c5f
+
+	/// Mediana de ultimo_valor_mercado_eur em agg_mercado. Resume o snapshot de avaliações atuais por jogador e reduz a influência de valores extremos.
+	measure 'Valor de Mercado Mediano' = MEDIAN('agg_mercado'[ultimo_valor_mercado_eur])
+		formatString: € #,##0.00
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 765804e1-6c45-4343-975a-17044d01d673
+
+	/// Máximo de ultimo_valor_mercado_eur em agg_mercado. Identifica a maior avaliação atual disponível no contexto, não o recorde histórico.
+	measure 'Maior Valor de Mercado Atual' = MAX('agg_mercado'[ultimo_valor_mercado_eur])
+		formatString: € #,##0.00
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 45dbb3ed-97e1-4c29-879c-62885ce383df
+
+	/// Máximo da coluna maior_valor_historico_eur em agg_mercado. Identifica o maior recorde histórico individual entre os jogadores do contexto, sem somar avaliações históricas.
+	measure 'Recorde Histórico Individual' = MAX('agg_mercado'[maior_valor_historico_eur])
+		formatString: € #,##0.00
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 2935e2bd-a3a1-48ea-81f4-625c35a1de56
+
+	/// Conta player_id distinto em agg_mercado quando avaliacao_recente é TRUE e ultimo_valor_mercado_eur está preenchido. Mede jogadores com avaliação atual recente e valor disponível.
+	measure 'Jogadores com Avaliação Recente' = CALCULATE(DISTINCTCOUNT('agg_mercado'[player_id]), 'agg_mercado'[avaliacao_recente] = TRUE(), FILTER('agg_mercado', NOT ISBLANK('agg_mercado'[ultimo_valor_mercado_eur])))
+		formatString: #,##0
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 0444a859-3d87-4e26-af07-04df454252a5
+
+	/// Média individual de valorizacao_12m_pct apenas para jogadores com possui_comparacao_12m TRUE e percentual preenchido; divide a escala de origem 0–100 por 100 para formatação percentual. Não representa retorno financeiro agregado.
+	measure 'Valorização Média Individual 12M' = DIVIDE(AVERAGEX(FILTER('agg_mercado', 'agg_mercado'[possui_comparacao_12m] = TRUE() && NOT ISBLANK('agg_mercado'[valorizacao_12m_pct])), 'agg_mercado'[valorizacao_12m_pct]), 100)
+		formatString: 0.00%
+		displayFolder: 03 - Market Intelligence
+		lineageTag: ec57ec2e-bb23-4045-9ca2-1cd0b1834074
+
+	/// Média individual de valorizacao_24m_pct apenas para jogadores com possui_comparacao_24m TRUE e percentual preenchido; divide a escala de origem 0–100 por 100 para formatação percentual. Não representa retorno financeiro agregado.
+	measure 'Valorização Média Individual 24M' = DIVIDE(AVERAGEX(FILTER('agg_mercado', 'agg_mercado'[possui_comparacao_24m] = TRUE() && NOT ISBLANK('agg_mercado'[valorizacao_24m_pct])), 'agg_mercado'[valorizacao_24m_pct]), 100)
+		formatString: 0.00%
+		displayFolder: 03 - Market Intelligence
+		lineageTag: 29fdc4a0-4062-4d28-b9b7-a6885f538fea
+
+	/// Contagem distinta de f_transferencias[transfer_id]. Representa o total de transferências no contexto atual.
+	measure 'Total de Transferências' = DISTINCTCOUNT('f_transferencias'[transfer_id])
+		formatString: #,##0
+		displayFolder: 04 - Transfers
+		lineageTag: 70e3f515-76e5-493d-b1d3-98156d2ae307
+
+	/// Conta transfer_id distinto quando valor_transferencia_disponivel é TRUE e transfer_fee não é BLANK. Valores zero são mantidos como valores conhecidos, não confundidos com dados ausentes.
+	measure 'Transferências com Valor Informado' = CALCULATE(DISTINCTCOUNT('f_transferencias'[transfer_id]), 'f_transferencias'[valor_transferencia_disponivel] = TRUE(), FILTER('f_transferencias', NOT ISBLANK('f_transferencias'[transfer_fee])))
+		formatString: #,##0
+		displayFolder: 04 - Transfers
+		lineageTag: 62e984d3-0102-41ae-9b48-98607467888d
+
+	/// Soma transfer_fee somente para registros com valor disponível, registro financeiro válido e taxa preenchida. Inclui transferências gratuitas com taxa conhecida igual a zero; exclui valores desconhecidos.
+	measure 'Volume Financeiro de Transferências' = CALCULATE(SUM('f_transferencias'[transfer_fee]), 'f_transferencias'[valor_transferencia_disponivel] = TRUE(), 'f_transferencias'[registro_valido_financeiro] = TRUE(), FILTER('f_transferencias', NOT ISBLANK('f_transferencias'[transfer_fee])))
+		formatString: € #,##0.00
+		displayFolder: 04 - Transfers
+		lineageTag: dcfc520b-d88a-4afc-9391-3c49211c292d
+
+	/// Média de transfer_fee sob os mesmos critérios de disponibilidade, validade financeira e preenchimento do volume financeiro. Inclui taxas conhecidas iguais a zero e ignora valores ausentes.
+	measure 'Valor Médio de Transferência' = CALCULATE(AVERAGE('f_transferencias'[transfer_fee]), 'f_transferencias'[valor_transferencia_disponivel] = TRUE(), 'f_transferencias'[registro_valido_financeiro] = TRUE(), FILTER('f_transferencias', NOT ISBLANK('f_transferencias'[transfer_fee])))
+		formatString: € #,##0.00
+		displayFolder: 04 - Transfers
+		lineageTag: e5d7c271-7ec7-409c-a790-88c76c27e16e
+
+	/// Máximo de transfer_fee entre registros com valor disponível, validade financeira e taxa preenchida. Identifica a maior taxa conhecida no contexto.
+	measure 'Maior Transferência' = CALCULATE(MAX('f_transferencias'[transfer_fee]), 'f_transferencias'[valor_transferencia_disponivel] = TRUE(), 'f_transferencias'[registro_valido_financeiro] = TRUE(), FILTER('f_transferencias', NOT ISBLANK('f_transferencias'[transfer_fee])))
+		formatString: € #,##0.00
+		displayFolder: 04 - Transfers
+		lineageTag: fcef6df4-0b59-4cc8-a164-7d83a6acd4a0
+
+	/// Divide transferências com taxa informada pelo total distinto de transfer_id. Mede a cobertura dos valores de transferência e retorna BLANK se não houver transferências no contexto.
+	measure 'Cobertura Financeira das Transferências' = DIVIDE([Transferências com Valor Informado], [Total de Transferências])
+		formatString: 0.00%
+		displayFolder: 04 - Transfers
+		lineageTag: bbf69ef5-6288-4bc8-82af-719111518fae
+
+	/// Conta player_id distinto em mart_scouting para elegivel_financeiro_v2 TRUE, preservando filtros existentes de elegibilidade com KEEPFILTERS. Mede o universo V2 considerado apto para análise financeira, não o total de jogadores.
+	measure 'Jogadores Elegíveis para Análise Financeira' = CALCULATE(DISTINCTCOUNT('mart_scouting'[player_id]), KEEPFILTERS('mart_scouting'[elegivel_financeiro_v2] = TRUE()))
+		formatString: #,##0
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: 0e35c0a7-ec1b-4558-a871-3c7bbdaa8e0f
+
+	/// Divide os jogadores elegíveis para scouting V2 pelo total de jogadores no contexto. Indica a proporção do cadastro elegível; retorna BLANK se o denominador não estiver disponível.
+	measure 'Taxa de Elegibilidade Scouting' = DIVIDE([Jogadores Elegíveis para Scouting], [Total de Jogadores])
+		formatString: 0.00%
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: 97b689ca-cd00-4c62-81eb-b2587e0f65dd
+
+	/// Média de score_ofensivo_v2 em mart_scouting para jogadores elegíveis ao scouting V2; AVERAGE ignora scores BLANK e KEEPFILTERS preserva a seleção de elegibilidade. O score observado está na escala 0–100, descreve características ofensivas e não é uma avaliação completa da qualidade do jogador.
+	measure 'Score Ofensivo Médio V2' = CALCULATE(AVERAGE('mart_scouting'[score_ofensivo_v2]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE()))
+		formatString: 0.00
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: d0fcd8fc-4f9a-4263-9590-53f6091c0289
+
+	/// Média de score_mercado_v2 para jogadores financeiramente elegíveis V2; valores BLANK são ignorados e a elegibilidade existente é preservada. O score observado está na escala 0–100 e deve ser interpretado segundo seu grupo metodológico.
+	measure 'Score de Mercado Médio V2' = CALCULATE(AVERAGE('mart_scouting'[score_mercado_v2]), KEEPFILTERS('mart_scouting'[elegivel_financeiro_v2] = TRUE()))
+		formatString: 0.00
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: 614caa23-85fb-4ddf-a4ce-edc0653bc5ca
+
+	/// Média de score_custo_beneficio_v2 para jogadores simultaneamente elegíveis ao scouting e à análise financeira; scores BLANK são ignorados. O score observado está na escala 0–100 e não deve ser comparado indiscriminadamente entre grupos metodológicos.
+	measure 'Score de Custo-Benefício Médio V2' = CALCULATE(AVERAGE('mart_scouting'[score_custo_beneficio_v2]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE()), KEEPFILTERS('mart_scouting'[elegivel_financeiro_v2] = TRUE()))
+		formatString: 0.00
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: 0d2a3598-8e6a-4127-9940-ce23f65b89d2
+
+	/// 90 vezes a soma de gols_ligas dividida pela soma de minutos_ligas entre jogadores elegíveis ao scouting V2. Usa DIVIDE para preservar BLANK quando não há minutos válidos e respeita os filtros de elegibilidade existentes.
+	measure 'Gols por 90 em Ligas' = DIVIDE(CALCULATE(SUM('mart_scouting'[gols_ligas]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE())) * 90, CALCULATE(SUM('mart_scouting'[minutos_ligas]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE())))
+		formatString: 0.00
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: ef097ed8-569a-4c5f-ba97-73a5ed2b3470
+
+	/// 90 vezes a soma de assistencias_ligas dividida pela soma de minutos_ligas entre jogadores elegíveis ao scouting V2. Usa DIVIDE para preservar BLANK quando não há minutos válidos e respeita os filtros de elegibilidade existentes.
+	measure 'Assistências por 90 em Ligas' = DIVIDE(CALCULATE(SUM('mart_scouting'[assistencias_ligas]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE())) * 90, CALCULATE(SUM('mart_scouting'[minutos_ligas]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE())))
+		formatString: 0.00
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: f17dc9ba-8aad-4a36-9ce6-8ab08d5c85e5
+
+	/// Média da idade conhecida em mart_scouting para jogadores elegíveis ao scouting V2. AVERAGE ignora idades BLANK e KEEPFILTERS mantém os filtros de elegibilidade aplicados.
+	measure 'Idade Média dos Elegíveis' = CALCULATE(AVERAGE('mart_scouting'[idade]), KEEPFILTERS('mart_scouting'[elegivel_scouting_v2] = TRUE()))
+		formatString: 0.0
+		displayFolder: 05 - Scouting Intelligence
+		lineageTag: 3e090b20-56bf-4df6-96c0-0966e7ceebb4
+
+	/// Conta player_id distinto exclusivamente em mart_bahia_candidatos. Representa os candidatos presentes na view analítica e não uma lista oficial de interesse do Esporte Clube Bahia.
+	measure 'Total de Candidatos Bahia' = DISTINCTCOUNT('mart_bahia_candidatos'[player_id])
+		formatString: #,##0
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: 0d3a9624-674b-40a8-8166-6c5e1eddfa42
+
+	/// Conta player_id distinto exclusivamente em mart_bahia_candidatos com ranking_cenario_v2 entre 1 e 20, preservando filtros existentes. O ranking foi validado como único e contínuo; a shortlist é uma simulação analítica, não uma lista oficial do Esporte Clube Bahia.
+	measure 'Total de Jogadores na Shortlist' = CALCULATE(DISTINCTCOUNT('mart_bahia_candidatos'[player_id]), KEEPFILTERS('mart_bahia_candidatos'[ranking_cenario_v2] >= 1), KEEPFILTERS('mart_bahia_candidatos'[ranking_cenario_v2] <= 20))
+		formatString: #,##0
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: e623301b-449e-4ad2-929f-a1dd78bf9a41
+
+	/// Média das idades conhecidas exclusivamente dos registros em mart_bahia_candidatos. Valores BLANK são ignorados; descreve o perfil da simulação analítica, não uma lista oficial do Esporte Clube Bahia.
+	measure 'Idade Média dos Candidatos' = AVERAGE('mart_bahia_candidatos'[idade])
+		formatString: 0.0
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: af4d1721-4614-493e-a9bf-ad9688bb4162
+
+	/// Média de ultimo_valor_mercado_eur exclusivamente em mart_bahia_candidatos, ignorando valores BLANK. É uma característica do conjunto analítico de candidatos e não uma avaliação oficial de recrutamento do Esporte Clube Bahia.
+	measure 'Valor de Mercado Médio dos Candidatos' = AVERAGE('mart_bahia_candidatos'[ultimo_valor_mercado_eur])
+		formatString: € #,##0.00
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: 6008e9c5-464e-40d8-8ae7-cf9ac30c82e7
+
+	/// Média de score_adequacao_v2 exclusivamente em mart_bahia_candidatos; valores BLANK são ignorados. O score está na escala observada 0–100 e representa uma simulação analítica, não interesse oficial do Esporte Clube Bahia.
+	measure 'Score Médio de Adequação' = AVERAGE('mart_bahia_candidatos'[score_adequacao_v2])
+		formatString: 0.00
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: 98ee048c-03e9-438f-895e-acedb62542a1
+
+	/// Máximo de score_adequacao_v2 exclusivamente em mart_bahia_candidatos. Resume o maior score da simulação analítica; não representa interesse oficial do Esporte Clube Bahia.
+	measure 'Maior Score de Adequação' = MAX('mart_bahia_candidatos'[score_adequacao_v2])
+		formatString: 0.00
+		displayFolder: 06 - Bahia Recruitment
+		lineageTag: 16c59ca7-ad54-4cfa-a2c8-52706116c90d
+
+	/// Divide jogadores distintos com desempenho pelo total de jogadores no contexto. Mede a cobertura do dado de desempenho disponível no modelo e retorna BLANK quando o denominador não existe.
+	measure 'Cobertura de Desempenho' = DIVIDE([Jogadores com Desempenho], [Total de Jogadores])
+		formatString: 0.00%
+		displayFolder: 07 - Data Quality
+		lineageTag: 9e99051d-8c8b-4541-a97d-f4bc2dbd6be1
+
+	/// Divide jogadores com valor de mercado atual disponível pelo total de jogadores no contexto. Mede a cobertura do snapshot de mercado presente no modelo, não a completude de dados excluídos da origem.
+	measure 'Cobertura de Valor de Mercado' = DIVIDE([Jogadores com Valor de Mercado], [Total de Jogadores])
+		formatString: 0.00%
+		displayFolder: 07 - Data Quality
+		lineageTag: 2196a769-877a-4d7b-8145-22eed0d8066a
+
+	/// Divide jogadores com avaliação recente pelo total de jogadores com valor de mercado disponível no contexto. Mede a proporção de avaliações recentes entre os valores carregados e retorna BLANK sem denominador.
+	measure 'Cobertura de Avaliações Recentes' = DIVIDE([Jogadores com Avaliação Recente], [Jogadores com Valor de Mercado])
+		formatString: 0.00%
+		displayFolder: 07 - Data Quality
+		lineageTag: a05565c1-e5cc-4b86-a1d8-4c7ef855039d
+
+	/// Conta linhas de f_valor_mercado com competition_id BLANK no contexto. Expõe lacunas de associação competitiva sem remover, substituir ou reclassificar esses registros.
+	measure 'Registros de Mercado sem Competição' = COUNTROWS(FILTER('f_valor_mercado', ISBLANK('f_valor_mercado'[competition_id])))
+		formatString: #,##0
+		displayFolder: 07 - Data Quality
+		lineageTag: 89317937-81b2-460e-b824-48c6f1538f9d
+
+	column Auxiliar
+		isHidden
+		lineageTag: 13df061a-184d-4b2c-bd76-eb0f63173360
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Auxiliar]
+
+	partition _Medidas = calculated
+		mode: import
+		source = DATATABLE("Auxiliar", STRING, {{"_Medidas"}})
+

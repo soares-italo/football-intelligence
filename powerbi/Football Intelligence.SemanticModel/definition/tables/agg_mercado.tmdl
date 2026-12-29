@@ -1,0 +1,220 @@
+table agg_mercado
+	lineageTag: a83a7e64-8812-4e1a-aa77-132c93d8a848
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c70362d3-e9ed-487a-87ce-206bc598cee7
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_ultimo_valor
+		dataType: string
+		lineageTag: 20be5f11-620d-40e5-93dc-aa55dc0198ef
+		summarizeBy: none
+		sourceColumn: data_ultimo_valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_valor_mercado_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 51e12b4c-d81e-4b8c-a562-1fb9891f9a4b
+		summarizeBy: sum
+		sourceColumn: ultimo_valor_mercado_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column maior_valor_historico_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 8226bb7e-2e35-483e-84a8-fb769abe1d2d
+		summarizeBy: sum
+		sourceColumn: maior_valor_historico_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column menor_valor_historico_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 0df72c9c-3adb-4132-8918-4bf1d1e77a89
+		summarizeBy: sum
+		sourceColumn: menor_valor_historico_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_avaliacoes
+		dataType: int64
+		formatString: 0
+		lineageTag: caf3db97-9d00-478c-9a28-41f9786d1c1d
+		summarizeBy: sum
+		sourceColumn: total_avaliacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column primeira_avaliacao
+		dataType: string
+		lineageTag: 503e0ac5-9bcb-4aa3-b881-e4045b044910
+		summarizeBy: none
+		sourceColumn: primeira_avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_valor_base_12m
+		dataType: string
+		lineageTag: 67dcf5f2-756e-4584-90a6-87a31ea5ccdd
+		summarizeBy: none
+		sourceColumn: data_valor_base_12m
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_base_12m_eur
+		dataType: double
+		lineageTag: 1351c89f-c78a-4344-ba37-5451a4e63682
+		summarizeBy: sum
+		sourceColumn: valor_base_12m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_12m_eur
+		dataType: double
+		lineageTag: 5bc1e924-35ae-4a46-a2cf-38f3c311f420
+		summarizeBy: sum
+		sourceColumn: valorizacao_12m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_12m_pct
+		dataType: double
+		lineageTag: 3fd6c073-ca48-43a7-b72d-abf8403970a5
+		summarizeBy: sum
+		sourceColumn: valorizacao_12m_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column possui_comparacao_12m
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4ea7e859-f575-4d5b-bd60-4008275d2c94
+		summarizeBy: none
+		sourceColumn: possui_comparacao_12m
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_defasagem_base_12m
+		dataType: double
+		lineageTag: f5aff13e-e137-4098-a233-30f2b5e30a9d
+		summarizeBy: sum
+		sourceColumn: dias_defasagem_base_12m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_valor_base_24m
+		dataType: string
+		lineageTag: b315bc3f-3560-4f7c-b0c7-e4391126bd9a
+		summarizeBy: none
+		sourceColumn: data_valor_base_24m
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_base_24m_eur
+		dataType: double
+		lineageTag: bd1f6a2d-4a9a-4488-94b9-3e086950c6bd
+		summarizeBy: sum
+		sourceColumn: valor_base_24m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_24m_eur
+		dataType: double
+		lineageTag: c1779bfe-304f-4b67-8c63-a6e1ba73c814
+		summarizeBy: sum
+		sourceColumn: valorizacao_24m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_24m_pct
+		dataType: double
+		lineageTag: 915f086d-9646-4795-ab50-a983022c0ea1
+		summarizeBy: sum
+		sourceColumn: valorizacao_24m_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column possui_comparacao_24m
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a3240b08-5054-4515-bbaf-117a1ccb4420
+		summarizeBy: none
+		sourceColumn: possui_comparacao_24m
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_defasagem_base_24m
+		dataType: double
+		lineageTag: 02290751-1dab-47d9-a5a0-8e84bcb6f135
+		summarizeBy: sum
+		sourceColumn: dias_defasagem_base_24m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_desde_ultima_avaliacao
+		dataType: int64
+		formatString: 0
+		lineageTag: fa8264fc-b839-4331-9466-c9d49e2027cf
+		summarizeBy: sum
+		sourceColumn: dias_desde_ultima_avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column avaliacao_recente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9507062b-5307-44bd-95b6-389ccdde796b
+		summarizeBy: none
+		sourceColumn: avaliacao_recente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_valor_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c031655d-ef24-4dc5-86c5-81b688073f2a
+		summarizeBy: none
+		sourceColumn: ultimo_valor_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition agg_mercado = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_mercado = Fonte{[Schema="analytics",Item="vw_mercado"]}[Data]
+				in
+				    analytics_vw_mercado
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

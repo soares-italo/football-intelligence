@@ -1,0 +1,65 @@
+relationship 82ce0c41-29c4-47e2-aa1a-93aa10d26ec4
+	fromColumn: f_valor_mercado.competition_id
+	toColumn: d_competicoes.competition_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f830faab-4573-4a08-978e-4a5bb4978261
+	fromColumn: f_valor_mercado.team_id
+	toColumn: d_equipes.team_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship rel_f_desempenho_player_dim_jogadores
+	fromColumn: f_desempenho_temporada.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_f_transferencias_player_dim_jogadores
+	fromColumn: f_transferencias.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_f_valor_mercado_player_dim_jogadores
+	fromColumn: f_valor_mercado.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_agg_mercado_player_dim_jogadores
+	fromColumn: agg_mercado.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_mart_scouting_player_dim_jogadores
+	fromColumn: mart_scouting.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_mart_bahia_player_dim_jogadores
+	fromColumn: mart_bahia_candidatos.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_mart_comparacao_player_dim_jogadores
+	fromColumn: mart_comparacao_metodologia.player_id
+	toColumn: d_jogadores.player_id
+
+relationship rel_f_desempenho_competition_dim_competicoes
+	fromColumn: f_desempenho_temporada.competition_id
+	toColumn: d_competicoes.competition_id
+
+relationship rel_f_desempenho_team_dim_equipes
+	fromColumn: f_desempenho_temporada.team_id
+	toColumn: d_equipes.team_id
+
+relationship rel_f_transferencias_to_club_dim_equipes
+	fromColumn: f_transferencias.to_club_id
+	toColumn: d_equipes.team_id
+
+relationship rel_f_transferencias_from_club_dim_equipes
+	isActive: false
+	fromColumn: f_transferencias.from_club_id
+	toColumn: d_equipes.team_id
+
+relationship rel_f_transferencias_data_id_dim_calendario
+	fromColumn: f_transferencias.data_id
+	toColumn: d_calendario.data_id
+
+relationship rel_f_valor_mercado_data_id_dim_calendario
+	fromColumn: f_valor_mercado.data_id
+	toColumn: d_calendario.data_id
+

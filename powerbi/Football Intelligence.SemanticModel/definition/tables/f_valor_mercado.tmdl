@@ -1,0 +1,87 @@
+table f_valor_mercado
+	lineageTag: ce7eff48-b941-4ed0-be1f-006b42e0d376
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: abe47c15-455f-4af2-b8c2-f9c3025cb51d
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e111556-2c0e-47ed-9d88-f883b10dfe85
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: aad262de-19f8-4da5-9f7d-c44670c4dd52
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cb25215f-f1bc-4e3e-a973-a6ce23948941
+		summarizeBy: sum
+		sourceColumn: data_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 64ac1c16-bc16-430b-91e0-d5d43a86cb2b
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column possui_inconsistencia
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a58bdce-322d-4696-bda1-4bc73d19aafb
+		summarizeBy: none
+		sourceColumn: possui_inconsistencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_mercado_disponivel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a9028390-c748-475f-809b-9cffa9eaf298
+		summarizeBy: none
+		sourceColumn: valor_mercado_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column registro_valido_mercado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bff337e9-4640-47ea-baa0-602181a41b02
+		summarizeBy: none
+		sourceColumn: registro_valido_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_valor_mercado = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    gold_fato_valor_mercado = Fonte{[Schema="gold",Item="fato_valor_mercado"]}[Data]
+				in
+				    gold_fato_valor_mercado
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

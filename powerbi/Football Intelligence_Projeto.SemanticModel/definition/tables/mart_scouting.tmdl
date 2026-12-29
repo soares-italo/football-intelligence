@@ -1,0 +1,1298 @@
+table mart_scouting
+	lineageTag: 3a1ebbe8-7cb5-40f1-bf66-0e7e88c0213e
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b109c7db-7039-4081-a786-2189cd5ff3d5
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: f93b9d76-f110-47d5-9b36-8e4cf5ab64fb
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: string
+		lineageTag: 4bbd0931-9612-415f-8157-71f555495949
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column idade
+		dataType: double
+		formatString: 0
+		lineageTag: 6df71b8d-83f1-4e4b-8c2b-3a739d1356dd
+		summarizeBy: none
+		sourceColumn: idade
+
+		annotation SummarizationSetBy = User
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: a2e6485b-b0ea-42c1-84d0-436249a3fd63
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_birth
+		dataType: string
+		lineageTag: 8bb93535-f0cc-4d5d-a404-ebcbbd599a3c
+		summarizeBy: none
+		sourceColumn: country_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_citizenship
+		dataType: string
+		lineageTag: b46b9227-bf52-4781-ba46-2664cbecb28e
+		summarizeBy: none
+		sourceColumn: country_of_citizenship
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: 767c8194-032f-44e6-8ee7-8190e912599c
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_position
+		dataType: string
+		lineageTag: 8fc62665-e66f-47b7-ac90-c73af25a699c
+		summarizeBy: none
+		sourceColumn: sub_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column foot
+		dataType: string
+		lineageTag: 7d653d90-aa9d-4a91-be78-377c73b8d09a
+		summarizeBy: none
+		sourceColumn: foot
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_in_cm
+		dataType: double
+		lineageTag: f3019574-42f9-4b0c-b1b4-d036f40a0f26
+		summarizeBy: sum
+		sourceColumn: height_in_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column altura_original_cm
+		dataType: double
+		lineageTag: 83f8d4bb-33c6-48ad-977c-1dcab3df9396
+		summarizeBy: sum
+		sourceColumn: altura_original_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column altura_valida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 37e54d47-8cc0-4d40-86e0-78302c3d238f
+		summarizeBy: none
+		sourceColumn: altura_valida
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_id
+		dataType: double
+		lineageTag: 91ad012d-77c3-4d0b-84d1-534a5dd94b04
+		summarizeBy: sum
+		sourceColumn: current_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_national_team_id
+		dataType: double
+		lineageTag: 3bceb5be-a473-4dbf-a3db-e57b706205e9
+		summarizeBy: sum
+		sourceColumn: current_national_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contract_expiration_date
+		dataType: string
+		lineageTag: 21d89c02-3375-4e03-9cfa-8674678c814f
+		summarizeBy: none
+		sourceColumn: contract_expiration_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_season
+		dataType: double
+		lineageTag: 9a3e640b-d381-4f05-93b9-eeb2eccff080
+		summarizeBy: sum
+		sourceColumn: last_season
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cadastro_completo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f96afe76-d331-4dd1-bd4c-c257cb07be42
+		summarizeBy: none
+		sourceColumn: cadastro_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_cadastro
+		dataType: string
+		lineageTag: 26a25134-38e2-417a-a066-a53467493228
+		summarizeBy: none
+		sourceColumn: origem_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_referencia
+		dataType: string
+		lineageTag: 8090c877-fbf5-46df-bb21-915202b14c85
+		summarizeBy: none
+		sourceColumn: data_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column partidas
+		dataType: double
+		lineageTag: 051170d8-b3c3-4190-a19e-50a96629a485
+		summarizeBy: sum
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minutos
+		dataType: double
+		lineageTag: 2950aba7-70fd-4cbd-ba22-fbadca35d084
+		summarizeBy: sum
+		sourceColumn: minutos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols
+		dataType: double
+		lineageTag: 34e27e42-5a31-4aaf-a7fc-57e23fbe987a
+		summarizeBy: sum
+		sourceColumn: gols
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias
+		dataType: double
+		lineageTag: c5753999-305f-48a4-bf97-f7d4d8c92cb8
+		summarizeBy: sum
+		sourceColumn: assistencias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cartoes_amarelos
+		dataType: double
+		lineageTag: 4fdf45fb-8216-492d-bc69-52e2bb402266
+		summarizeBy: sum
+		sourceColumn: cartoes_amarelos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cartoes_vermelhos
+		dataType: double
+		lineageTag: 5b07fb6b-618a-47a3-9bf7-4ac73deba06a
+		summarizeBy: sum
+		sourceColumn: cartoes_vermelhos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primeira_partida
+		dataType: string
+		lineageTag: ec9f2cd6-0548-4cec-af73-6c9751880663
+		summarizeBy: none
+		sourceColumn: primeira_partida
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultima_partida
+		dataType: string
+		lineageTag: 83ff5931-a18d-4935-9483-3c1d08c90df8
+		summarizeBy: none
+		sourceColumn: ultima_partida
+
+		annotation SummarizationSetBy = Automatic
+
+	column participacoes_gols
+		dataType: double
+		lineageTag: fe6f411f-becc-4509-ad2b-45a9c5d155b6
+		summarizeBy: sum
+		sourceColumn: participacoes_gols
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_90
+		dataType: double
+		lineageTag: 032fdbdd-0a34-4f84-a2d1-c17931ff0486
+		summarizeBy: sum
+		sourceColumn: gols_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_90
+		dataType: double
+		lineageTag: 353c2170-0ce4-4a58-9a34-c63f55c0713a
+		summarizeBy: sum
+		sourceColumn: assistencias_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column participacoes_gols_90
+		dataType: double
+		lineageTag: fa3ab0b0-b696-425d-9fdd-2771eedaeb4d
+		summarizeBy: sum
+		sourceColumn: participacoes_gols_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minutos_por_partida
+		dataType: double
+		lineageTag: 8a872246-6625-49af-bc45-729ebaaef47d
+		summarizeBy: sum
+		sourceColumn: minutos_por_partida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_desde_ultima_partida
+		dataType: double
+		lineageTag: 9c3a4fc9-cd38-4e84-a86a-6b206ac1fd68
+		summarizeBy: sum
+		sourceColumn: dias_desde_ultima_partida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_ultimo_valor
+		dataType: string
+		lineageTag: 7c1fbbc0-bb1e-4173-8816-cd54442ea354
+		summarizeBy: none
+		sourceColumn: data_ultimo_valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultimo_valor_mercado_eur
+		dataType: double
+		lineageTag: 186bea1f-7c86-4f4d-9485-4b43ab337e02
+		summarizeBy: sum
+		sourceColumn: ultimo_valor_mercado_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maior_valor_historico_eur
+		dataType: double
+		lineageTag: 27106d52-76a0-46a3-940b-44c0bae27169
+		summarizeBy: sum
+		sourceColumn: maior_valor_historico_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column menor_valor_historico_eur
+		dataType: double
+		lineageTag: e1ac742d-a12d-44f1-9fb2-2ed2b59e8094
+		summarizeBy: sum
+		sourceColumn: menor_valor_historico_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_avaliacoes
+		dataType: double
+		lineageTag: c3a69ddd-573d-47a4-920b-3f73cbbab815
+		summarizeBy: sum
+		sourceColumn: total_avaliacoes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primeira_avaliacao
+		dataType: string
+		lineageTag: 7772a21e-2abd-48fe-977b-30e55510821a
+		summarizeBy: none
+		sourceColumn: primeira_avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_valor_base_12m
+		dataType: string
+		lineageTag: 051f765d-57be-46fd-859e-f60a62e06e39
+		summarizeBy: none
+		sourceColumn: data_valor_base_12m
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_base_12m_eur
+		dataType: double
+		lineageTag: 00112f08-38fa-4385-9881-1f4683fa96bd
+		summarizeBy: sum
+		sourceColumn: valor_base_12m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_12m_eur
+		dataType: double
+		lineageTag: 6b1430dc-9480-4be3-b0c4-3e618694c616
+		summarizeBy: sum
+		sourceColumn: valorizacao_12m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_12m_pct
+		dataType: double
+		lineageTag: 4912eb41-407d-4b7c-a2a1-f18990c73794
+		summarizeBy: sum
+		sourceColumn: valorizacao_12m_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column possui_comparacao_12m
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 724491a0-e0d6-4edf-8257-3134bb8e678a
+		summarizeBy: none
+		sourceColumn: possui_comparacao_12m
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_defasagem_base_12m
+		dataType: double
+		lineageTag: 20c4b528-9685-4d79-8173-0b21c7576b41
+		summarizeBy: sum
+		sourceColumn: dias_defasagem_base_12m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column data_valor_base_24m
+		dataType: string
+		lineageTag: 83f5a0b3-d61d-41e8-b188-4527ab55fe6e
+		summarizeBy: none
+		sourceColumn: data_valor_base_24m
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_base_24m_eur
+		dataType: double
+		lineageTag: 6b798aa5-e664-497a-aaea-9f28ec7bf726
+		summarizeBy: sum
+		sourceColumn: valor_base_24m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_24m_eur
+		dataType: double
+		lineageTag: c2e6305f-05bd-4668-bee0-6d6644e55bf5
+		summarizeBy: sum
+		sourceColumn: valorizacao_24m_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valorizacao_24m_pct
+		dataType: double
+		lineageTag: 412fab5a-105a-4625-915c-390e356b20b3
+		summarizeBy: sum
+		sourceColumn: valorizacao_24m_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column possui_comparacao_24m
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c00b1043-fcb6-4a72-8346-518f3ec92c9e
+		summarizeBy: none
+		sourceColumn: possui_comparacao_24m
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_defasagem_base_24m
+		dataType: double
+		lineageTag: 7b539680-4362-4652-9a46-6cd8f5aeb157
+		summarizeBy: sum
+		sourceColumn: dias_defasagem_base_24m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dias_desde_ultima_avaliacao
+		dataType: double
+		lineageTag: 4c9d0aed-71ab-444a-b47c-5d0c4b231ab0
+		summarizeBy: sum
+		sourceColumn: dias_desde_ultima_avaliacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avaliacao_recente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 23937c05-b9db-4766-8e9f-a7ff41f99eef
+		summarizeBy: none
+		sourceColumn: avaliacao_recente
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_transferencias
+		dataType: double
+		lineageTag: 74597644-52b3-49d0-b386-7cbe525b9bd5
+		summarizeBy: sum
+		sourceColumn: total_transferencias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transferencias_com_valor
+		dataType: double
+		lineageTag: afd7fb5f-868e-4852-bd43-4550a46acab6
+		summarizeBy: sum
+		sourceColumn: transferencias_com_valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maior_transferencia_eur
+		dataType: double
+		lineageTag: 2d677e02-4f5f-437d-b33e-96cd06f21ef0
+		summarizeBy: sum
+		sourceColumn: maior_transferencia_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primeira_transferencia
+		dataType: string
+		lineageTag: 263e904e-7e28-4f35-a905-a8e1a3282aee
+		summarizeBy: none
+		sourceColumn: primeira_transferencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultima_transferencia
+		dataType: string
+		lineageTag: 58d14b22-3eee-4961-915d-48508c57fa0e
+		summarizeBy: none
+		sourceColumn: ultima_transferencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column cobertura_financeira_pct
+		dataType: double
+		lineageTag: 42dbd7c9-8a40-4894-9484-e347b44b388b
+		summarizeBy: sum
+		sourceColumn: cobertura_financeira_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equipe_atual
+		dataType: string
+		lineageTag: ba648031-c5ff-455c-b273-d7e6b92da096
+		summarizeBy: none
+		sourceColumn: equipe_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_equipe_atual
+		dataType: string
+		lineageTag: 2cefecc5-9e4d-4653-8e45-dc23411a10b0
+		summarizeBy: none
+		sourceColumn: tipo_equipe_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_carreira
+		dataType: string
+		lineageTag: 2ba52e6d-128a-4138-b063-5aed73ce12e7
+		summarizeBy: none
+		sourceColumn: situacao_carreira
+
+		annotation SummarizationSetBy = Automatic
+
+	column possui_desempenho_recente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 350d8f0b-be3e-4a79-b92b-7a947c4065b3
+		summarizeBy: none
+		sourceColumn: possui_desempenho_recente
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutagem_suficiente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6b6fc83c-195f-49b1-a0a5-62bd22443b03
+		summarizeBy: none
+		sourceColumn: minutagem_suficiente
+
+		annotation SummarizationSetBy = Automatic
+
+	column possui_valor_mercado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e4ef68b9-3ce3-48b2-ae31-488ea7b02c1d
+		summarizeBy: none
+		sourceColumn: possui_valor_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column posicao_conhecida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ee785d95-4a60-4b0f-9dd4-0df4829f3c39
+		summarizeBy: none
+		sourceColumn: posicao_conhecida
+
+		annotation SummarizationSetBy = Automatic
+
+	column idade_conhecida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc88a2bf-bc11-48ad-ab55-58833e0728de
+		summarizeBy: none
+		sourceColumn: idade_conhecida
+
+		annotation SummarizationSetBy = Automatic
+
+	column carreira_interrompida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1f4d129e-6d7c-4bc0-97f4-ac0b86ad416a
+		summarizeBy: none
+		sourceColumn: carreira_interrompida
+
+		annotation SummarizationSetBy = Automatic
+
+	column elegivel_scouting
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b7e98169-5275-4405-80cb-90f43cfcaf2b
+		summarizeBy: none
+		sourceColumn: elegivel_scouting
+
+		annotation SummarizationSetBy = Automatic
+
+	column elegivel_analise_financeira
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 996e32b0-6186-48e9-83df-54f81e597f0b
+		summarizeBy: none
+		sourceColumn: elegivel_analise_financeira
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_scouting
+		dataType: string
+		lineageTag: a10836fd-1a91-4b24-8956-2166170fabc2
+		summarizeBy: none
+		sourceColumn: status_scouting
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos_minimos_exigidos
+		dataType: int64
+		formatString: 0
+		lineageTag: d5cc1195-be58-4ffc-ae81-4ff609e6eac6
+		summarizeBy: sum
+		sourceColumn: minutos_minimos_exigidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_comparacao
+		dataType: string
+		lineageTag: 3d7f7cc1-fa46-43e9-a5bd-930df346aef4
+		summarizeBy: none
+		sourceColumn: grupo_comparacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column percentil_gols_90
+		dataType: double
+		lineageTag: 2a63b205-0dfe-41c4-aaf6-6c1737d7df4d
+		summarizeBy: sum
+		sourceColumn: percentil_gols_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentil_assistencias_90
+		dataType: double
+		lineageTag: caada5f5-7dcd-40e2-bf45-329a281e6f29
+		summarizeBy: sum
+		sourceColumn: percentil_assistencias_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentil_minutos
+		dataType: double
+		lineageTag: d7c6c79e-77d5-42e4-b35f-6829227535f8
+		summarizeBy: sum
+		sourceColumn: percentil_minutos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_ofensivo
+		dataType: double
+		lineageTag: a6f01267-1429-481e-a958-ddfd64ca8191
+		summarizeBy: sum
+		sourceColumn: score_ofensivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_ofensivo_disponivel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5e09a6ad-560f-4db4-8b70-21bc726b8556
+		summarizeBy: none
+		sourceColumn: score_ofensivo_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column comparacao_mercado_confiavel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6467d2b1-c6fb-4a38-b1b8-c10ce8baec5a
+		summarizeBy: none
+		sourceColumn: comparacao_mercado_confiavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_mercado
+		dataType: double
+		lineageTag: 145d5861-4b67-4c9a-92b4-f24c1f45375f
+		summarizeBy: sum
+		sourceColumn: score_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_mercado_disponivel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6092a172-8b3a-4c36-9d7e-f96c73428552
+		summarizeBy: none
+		sourceColumn: score_mercado_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_mercado_milhoes_eur
+		dataType: double
+		lineageTag: a9c6d01f-ff70-426b-9fab-a105a953ed94
+		summarizeBy: sum
+		sourceColumn: valor_mercado_milhoes_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eficiencia_ofensiva_por_milhao
+		dataType: double
+		lineageTag: cae5e4c8-a8b2-47e2-a3c9-5909e42a7443
+		summarizeBy: sum
+		sourceColumn: eficiencia_ofensiva_por_milhao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_custo_beneficio
+		dataType: double
+		lineageTag: ca22bbbe-f207-400b-9fb4-cf92e4e05e8e
+		summarizeBy: sum
+		sourceColumn: score_custo_beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classificacao_ofensiva
+		dataType: string
+		lineageTag: 7d357d2b-32b0-4453-8104-73b45b588339
+		summarizeBy: none
+		sourceColumn: classificacao_ofensiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao_mercado
+		dataType: string
+		lineageTag: 3b112deb-1b07-439a-8281-9c4967e7fcd0
+		summarizeBy: none
+		sourceColumn: classificacao_mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao_custo_beneficio
+		dataType: string
+		lineageTag: a35b34dc-6aac-422e-a063-f376012aa838
+		summarizeBy: none
+		sourceColumn: classificacao_custo_beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ranking_ofensivo_grupo
+		dataType: double
+		lineageTag: 769a452a-bb66-4f92-8379-29f3b5baa398
+		summarizeBy: sum
+		sourceColumn: ranking_ofensivo_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ranking_custo_beneficio_grupo
+		dataType: double
+		lineageTag: 6b3d51ce-102f-48f4-93f8-bb7550ec7ad9
+		summarizeBy: sum
+		sourceColumn: ranking_custo_beneficio_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column versao_metodologia
+		dataType: double
+		lineageTag: 785fba41-3cac-4cac-9916-d1836721b061
+		summarizeBy: sum
+		sourceColumn: versao_metodologia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column partidas_ligas
+		dataType: double
+		lineageTag: 19f76300-bb13-4e2c-aad8-6d255d4466c6
+		summarizeBy: sum
+		sourceColumn: partidas_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minutos_ligas
+		dataType: double
+		lineageTag: 82d3fb85-82d9-4826-b453-690225e8a3e2
+		summarizeBy: sum
+		sourceColumn: minutos_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_ligas
+		dataType: double
+		lineageTag: 0d2f2569-b21e-494c-a941-60c8134a5e7f
+		summarizeBy: sum
+		sourceColumn: gols_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_ligas
+		dataType: double
+		lineageTag: 69fbee3e-9462-48bd-96e5-78702965c8a4
+		summarizeBy: sum
+		sourceColumn: assistencias_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amarelos_ligas
+		dataType: double
+		lineageTag: 5c175f49-3047-4736-9e42-b462834b092b
+		summarizeBy: sum
+		sourceColumn: amarelos_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vermelhos_ligas
+		dataType: double
+		lineageTag: 482aabf4-9e61-4795-830f-260101b192e2
+		summarizeBy: sum
+		sourceColumn: vermelhos_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_ligas
+		dataType: double
+		lineageTag: e1dcc7c3-2df2-496e-b55c-fd680b46a808
+		summarizeBy: sum
+		sourceColumn: total_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primeira_partida_ligas
+		dataType: string
+		lineageTag: efd1c5f1-0a47-498f-8364-062b44b0d132
+		summarizeBy: none
+		sourceColumn: primeira_partida_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+	column ultima_partida_ligas
+		dataType: string
+		lineageTag: 23b28721-ee16-4290-9993-1be24eadd855
+		summarizeBy: none
+		sourceColumn: ultima_partida_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+	column participacoes_gols_ligas
+		dataType: double
+		lineageTag: 87585c17-5d66-4040-a9b5-6332febdb767
+		summarizeBy: sum
+		sourceColumn: participacoes_gols_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_90_ligas
+		dataType: double
+		lineageTag: 09e0e3f5-1b9c-4662-95c4-7239cb80a713
+		summarizeBy: sum
+		sourceColumn: gols_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_90_ligas
+		dataType: double
+		lineageTag: 1da0ed05-3721-40c3-a653-a7ace53e1990
+		summarizeBy: sum
+		sourceColumn: assistencias_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column participacoes_gols_90_ligas
+		dataType: double
+		lineageTag: 09b30d3a-13d9-42ca-8399-7ef5cbbc3222
+		summarizeBy: sum
+		sourceColumn: participacoes_gols_90_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column principal_liga_id
+		dataType: string
+		lineageTag: 95e14790-c069-4e2c-8031-c33f44421160
+		summarizeBy: none
+		sourceColumn: principal_liga_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column principal_liga
+		dataType: string
+		lineageTag: a24bdd64-205d-4925-b282-1dff538a3641
+		summarizeBy: none
+		sourceColumn: principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais_principal_liga
+		dataType: string
+		lineageTag: 3b54e9aa-e1d6-4e17-9a0d-6b189eb9a894
+		summarizeBy: none
+		sourceColumn: pais_principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+	column confederacao_principal_liga
+		dataType: string
+		lineageTag: fd8cd185-a16c-4fa3-a585-41f4848112f1
+		summarizeBy: none
+		sourceColumn: confederacao_principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos_principal_liga
+		dataType: double
+		lineageTag: 2d078443-85f2-4507-87d3-63e209e927f2
+		summarizeBy: sum
+		sourceColumn: minutos_principal_liga
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column concentracao_principal_liga_pct
+		dataType: double
+		lineageTag: a3c2e03e-81f7-4243-b98b-eac5a4633414
+		summarizeBy: sum
+		sourceColumn: concentracao_principal_liga_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minutos_competicoes_identificadas
+		dataType: double
+		lineageTag: b298ff5e-06bf-4151-b34c-879e0b3ccab5
+		summarizeBy: sum
+		sourceColumn: minutos_competicoes_identificadas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cobertura_ligas_pct
+		dataType: double
+		lineageTag: 37812553-0fce-4892-b1da-53534628f920
+		summarizeBy: sum
+		sourceColumn: cobertura_ligas_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cobertura_competitiva_pct
+		dataType: double
+		lineageTag: f1bc2b91-cc14-4465-b391-b0a6479da6ed
+		summarizeBy: sum
+		sourceColumn: cobertura_competitiva_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column possui_desempenho_ligas
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77ec09b5-f55c-4272-881e-fc96f185c032
+		summarizeBy: none
+		sourceColumn: possui_desempenho_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutagem_suficiente_ligas
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 95c342d2-5627-4e96-9333-230cd80a3ea0
+		summarizeBy: none
+		sourceColumn: minutagem_suficiente_ligas
+
+		annotation SummarizationSetBy = Automatic
+
+	column elegivel_scouting_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cba18610-a70e-48c8-b928-9435e61b804d
+		summarizeBy: none
+		sourceColumn: elegivel_scouting_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column elegivel_financeiro_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a6c3f7a0-473c-43a4-b297-458cd5bd515b
+		summarizeBy: none
+		sourceColumn: elegivel_financeiro_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_comparacao_v2
+		dataType: string
+		lineageTag: 7d2cc441-c059-4d0d-8bc6-79a33f06ff48
+		summarizeBy: none
+		sourceColumn: grupo_comparacao_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column percentil_gols_90_v2
+		dataType: double
+		lineageTag: 28706a00-f4f9-4874-8a34-ea5be555481d
+		summarizeBy: sum
+		sourceColumn: percentil_gols_90_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentil_assistencias_90_v2
+		dataType: double
+		lineageTag: 83b4c08f-5587-48a9-87bf-006c733e9392
+		summarizeBy: sum
+		sourceColumn: percentil_assistencias_90_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column percentil_minutos_v2
+		dataType: double
+		lineageTag: d388132e-920f-4659-9bce-0ae655334ef2
+		summarizeBy: sum
+		sourceColumn: percentil_minutos_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_ofensivo_v2
+		dataType: double
+		lineageTag: dbb60e55-145e-4448-b467-a0baf891dd94
+		summarizeBy: sum
+		sourceColumn: score_ofensivo_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_mercado_v2
+		dataType: double
+		lineageTag: 1bbb9197-a166-4695-bc87-cc1bcb235259
+		summarizeBy: sum
+		sourceColumn: score_mercado_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_custo_beneficio_v2
+		dataType: double
+		lineageTag: cbb617ea-0b37-474d-99a5-4150709de857
+		summarizeBy: sum
+		sourceColumn: score_custo_beneficio_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_ofensivo_disponivel_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d4340d72-ac14-4376-8be2-80cc280a02f4
+		summarizeBy: none
+		sourceColumn: score_ofensivo_disponivel_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_mercado_disponivel_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a3b5435b-ed08-4ec3-9f6f-c210687fb767
+		summarizeBy: none
+		sourceColumn: score_mercado_disponivel_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column comparacao_mercado_confiavel_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e344fd76-1052-4149-b60e-9117f43497a3
+		summarizeBy: none
+		sourceColumn: comparacao_mercado_confiavel_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column eficiencia_ofensiva_por_milhao_v2
+		dataType: double
+		lineageTag: 3a0afea6-4076-45eb-acad-fdadd05910d6
+		summarizeBy: sum
+		sourceColumn: eficiencia_ofensiva_por_milhao_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ranking_ofensivo_grupo_v2
+		dataType: double
+		lineageTag: 0b0287b2-dc5a-4b70-9c9f-f04745b0b14e
+		summarizeBy: sum
+		sourceColumn: ranking_ofensivo_grupo_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ranking_custo_beneficio_grupo_v2
+		dataType: double
+		lineageTag: 24f63d41-f614-41a9-b3c8-5a785abefcf3
+		summarizeBy: sum
+		sourceColumn: ranking_custo_beneficio_grupo_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column classificacao_ofensiva_v2
+		dataType: string
+		lineageTag: 474d0101-2f99-492c-83ef-79e29c7520fe
+		summarizeBy: none
+		sourceColumn: classificacao_ofensiva_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao_mercado_v2
+		dataType: string
+		lineageTag: e626bdfe-71f9-4488-81c8-d153f1f959d1
+		summarizeBy: none
+		sourceColumn: classificacao_mercado_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column classificacao_custo_beneficio_v2
+		dataType: string
+		lineageTag: b3218e62-054f-4d37-bda5-a2b31b624c13
+		summarizeBy: none
+		sourceColumn: classificacao_custo_beneficio_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column diferenca_score_ofensivo
+		dataType: double
+		lineageTag: e4475aa7-5fa6-4f1c-90bb-2f16c818017c
+		summarizeBy: sum
+		sourceColumn: diferenca_score_ofensivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferenca_score_custo_beneficio
+		dataType: double
+		lineageTag: fb5257e3-85d8-4109-af81-44ecfc5e88b8
+		summarizeBy: sum
+		sourceColumn: diferenca_score_custo_beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column versao_metodologia_v2
+		dataType: double
+		lineageTag: 7ea9a692-f03d-45a9-bbd7-e16fb420335c
+		summarizeBy: sum
+		sourceColumn: versao_metodologia_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column referencia_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 030c5b40-7bb6-40f9-b98e-cc72179a377b
+		summarizeBy: none
+		sourceColumn: referencia_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultimo_valor_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b2489803-5ca9-4534-baf6-6a76537c2680
+		summarizeBy: none
+		sourceColumn: ultimo_valor_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition mart_scouting = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_scouting = Fonte{[Schema="analytics",Item="vw_scouting"]}[Data]
+				in
+				    analytics_vw_scouting
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

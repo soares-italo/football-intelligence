@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["d_calendario","d_jogadores","d_competicoes","d_equipes","f_desempenho_temporada","agg_mercado","f_transferencias","f_valor_mercado","mart_bahia_candidatos","mart_scouting","mart_comparacao_metodologia"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table d_calendario
+ref table d_jogadores
+ref table d_competicoes
+ref table d_equipes
+ref table f_desempenho_temporada
+ref table agg_mercado
+ref table f_transferencias
+ref table f_valor_mercado
+ref table mart_bahia_candidatos
+ref table mart_scouting
+ref table mart_comparacao_metodologia
+ref table _Medidas
+
+ref cultureInfo pt-BR
+

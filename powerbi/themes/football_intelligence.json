@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json",
+  "name": "Football Intelligence",
+  "dataColors": [
+    "#38BDF8",
+    "#22C55E",
+    "#EF4444",
+    "#F59E0B",
+    "#F1F5F9",
+    "#94A3B8"
+  ],
+  "background": "#0B1120",
+  "foreground": "#F1F5F9",
+  "secondaryBackground": "#162033",
+  "accent": "#38BDF8",
+  "tableAccent": "#38BDF8",
+  "good": "#22C55E",
+  "bad": "#EF4444",
+  "neutral": "#F59E0B",
+  "foregroundNeutralSecondary": "#94A3B8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#F1F5F9"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#F1F5F9"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#94A3B8"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 28,
+      "color": "#F1F5F9"
+    }
+  }
+}

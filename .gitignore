@@ -1,0 +1,29 @@
+.venv/
+.python-version
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local datasets and generated data layers
+/data/bronze/*
+!/data/bronze/.gitkeep
+/data/silver/*
+!/data/silver/.gitkeep
+/data/gold/*
+!/data/gold/.gitkeep
+
+# Generated logs
+/logs/*.log
+/logs/relatorio_carga_postgresql.csv
+
+# Power BI local state and binary exports
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# OS-generated files
+Thumbs.db
+.DS_Store

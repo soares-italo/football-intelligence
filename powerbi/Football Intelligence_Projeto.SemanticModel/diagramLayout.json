@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 337,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38305001469382,
+            "y": 25
+          },
+          "nodeIndex": "agg_mercado",
+          "nodeLineageTag": "a83a7e64-8812-4e1a-aa77-132c93d8a848",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "d_calendario",
+          "nodeLineageTag": "dffef927-c76a-4c36-ba84-01cb9bc92df8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38305001469371,
+            "y": -39.992555389798525
+          },
+          "nodeIndex": "d_competicoes",
+          "nodeLineageTag": "3a9294a9-c87e-4e1a-a9f6-92d799e5b8bb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -10.007444610201503
+          },
+          "nodeIndex": "d_equipes",
+          "nodeLineageTag": "8dab5da4-13e7-4380-8ffc-18ef887daea5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "d_jogadores",
+          "nodeLineageTag": "a6dbf0f6-5b82-4d4c-b91e-3b3690c64b28",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "f_desempenho_temporada",
+          "nodeLineageTag": "56e02488-d04e-49bc-9091-63b46e1078e5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "f_transferencias",
+          "nodeLineageTag": "9adeba68-c045-4d27-8456-25589850691a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318523,
+            "y": 6.8521425700456859
+          },
+          "nodeIndex": "f_valor_mercado",
+          "nodeLineageTag": "ce7eff48-b941-4ed0-be1f-006b42e0d376",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "mart_bahia_candidatos",
+          "nodeLineageTag": "4f007c78-19ab-46e5-afe2-1785cc4c2aea",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "mart_comparacao_metodologia",
+          "nodeLineageTag": "b63933d0-5874-4d88-94b3-567d56d8ab43",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "mart_scouting",
+          "nodeLineageTag": "3a1ebbe8-7cb5-40f1-bf66-0e7e88c0213e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3074.3830500146937,
+            "y": 32.496277694899277
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "e946e49c-85f1-4b56-adb4-77a405d5f77f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

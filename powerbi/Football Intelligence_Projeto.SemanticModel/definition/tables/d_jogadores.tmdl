@@ -1,0 +1,224 @@
+table d_jogadores
+	lineageTag: a6dbf0f6-5b82-4d4c-b91e-3b3690c64b28
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 93c5a916-31de-4f7e-82c6-d9f64330e4d4
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 15e23335-3a68-49fc-b982-be02e1a4d5c7
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: string
+		lineageTag: 3a984fa5-6fd5-4ed0-9290-18054c440eb0
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column idade
+		dataType: double
+		formatString: 0
+		lineageTag: a84830cf-addc-45a6-8a3f-0815adf57fae
+		summarizeBy: sum
+		sourceColumn: idade
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: e224e2d5-5c21-4425-b6e5-39fa0b6f5eee
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_birth
+		dataType: string
+		lineageTag: 6089b4be-fdd9-4f72-ab92-6c172c086dd6
+		summarizeBy: none
+		sourceColumn: country_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_citizenship
+		dataType: string
+		lineageTag: 991d3f76-c50a-447f-8b04-b8513ddd0905
+		summarizeBy: none
+		sourceColumn: country_of_citizenship
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: fa7d6605-b922-4bd8-8250-10b313eae7eb
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_position
+		dataType: string
+		lineageTag: 54d99a29-a37b-4232-8114-fc3e07a80504
+		summarizeBy: none
+		sourceColumn: sub_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column foot
+		dataType: string
+		lineageTag: b5d4acef-88ac-48cb-83c7-372fd3072abf
+		summarizeBy: none
+		sourceColumn: foot
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_in_cm
+		dataType: double
+		lineageTag: 69da645b-4c4a-4502-bb5b-91702206733e
+		summarizeBy: sum
+		sourceColumn: height_in_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column altura_original_cm
+		dataType: double
+		lineageTag: a4ffe7df-fffa-47b2-a476-4a79f239327b
+		summarizeBy: sum
+		sourceColumn: altura_original_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column altura_valida
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f91e0708-27da-4acc-8587-144648326738
+		summarizeBy: none
+		sourceColumn: altura_valida
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_id
+		dataType: double
+		lineageTag: 433b4b5e-4fd9-4a8c-a738-e901b6d54e3c
+		summarizeBy: sum
+		sourceColumn: current_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_national_team_id
+		dataType: double
+		lineageTag: c42215d6-93fc-4019-b6d8-c61fa2766065
+		summarizeBy: sum
+		sourceColumn: current_national_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contract_expiration_date
+		dataType: string
+		lineageTag: 3e0e5bba-f4fd-4ad7-ae83-f1c2f5b4f89a
+		summarizeBy: none
+		sourceColumn: contract_expiration_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_season
+		dataType: double
+		lineageTag: 0e557048-8992-4711-a900-1e3c14aca1e9
+		summarizeBy: sum
+		sourceColumn: last_season
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cadastro_completo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f8c205c0-fd40-4bbe-ac75-26f164004b03
+		summarizeBy: none
+		sourceColumn: cadastro_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_cadastro
+		dataType: string
+		lineageTag: ef6bbc8e-1b96-46fc-896b-4e3291ec1f57
+		summarizeBy: none
+		sourceColumn: origem_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_referencia
+		dataType: string
+		lineageTag: 5f61ae1b-d5fe-4583-b430-4b8de06fe04f
+		summarizeBy: none
+		sourceColumn: data_referencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column nascimento_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a00a3fff-9185-441d-9eb4-89c0f846aa04
+		summarizeBy: none
+		sourceColumn: nascimento_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contrato_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: de9b4299-d976-420d-8fda-4041d6b4cb3a
+		summarizeBy: none
+		sourceColumn: contrato_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Clube Atual' =
+			
+			LOOKUPVALUE(
+			    'd_equipes'[team_name],
+			    'd_equipes'[team_id],
+			    'd_jogadores'[current_club_id]
+			)
+		lineageTag: 234cdace-b3dc-40a4-8c7e-5aefdbfeb0e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_jogadores = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_jogadores = Fonte{[Schema="analytics",Item="vw_jogadores"]}[Data]
+				in
+				    analytics_vw_jogadores
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

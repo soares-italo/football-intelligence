@@ -1,0 +1,127 @@
+table mart_comparacao_metodologia
+	lineageTag: b63933d0-5874-4d88-94b3-567d56d8ab43
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e04cccf-36d6-4a13-b0a3-5cab3d58256f
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: b2c82896-a632-4676-b37a-41f03b56b6d2
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_comparacao
+		dataType: string
+		lineageTag: 80e18322-1465-404f-9010-e660a4abe4e1
+		summarizeBy: none
+		sourceColumn: grupo_comparacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_comparacao_v2
+		dataType: string
+		lineageTag: 74b5a170-2eb5-448b-8eba-7d728fcb6eec
+		summarizeBy: none
+		sourceColumn: grupo_comparacao_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_ofensivo
+		dataType: double
+		lineageTag: 707857bc-258b-47c9-95a1-42e5a831b4df
+		summarizeBy: sum
+		sourceColumn: score_ofensivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_ofensivo_v2
+		dataType: double
+		lineageTag: 0abfa138-8d4c-400b-afd9-b6373a311a7e
+		summarizeBy: sum
+		sourceColumn: score_ofensivo_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_custo_beneficio
+		dataType: double
+		lineageTag: d55f1c79-bf8b-40dc-8e48-bdbd2cd2810b
+		summarizeBy: sum
+		sourceColumn: score_custo_beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_custo_beneficio_v2
+		dataType: double
+		lineageTag: acc7b0ab-2311-48be-92f1-1b87c8864f0f
+		summarizeBy: sum
+		sourceColumn: score_custo_beneficio_v2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferenca_score_ofensivo
+		dataType: double
+		lineageTag: 79328079-92b9-40be-95a5-dbf550fa81a3
+		summarizeBy: sum
+		sourceColumn: diferenca_score_ofensivo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column diferenca_score_custo_beneficio
+		dataType: double
+		lineageTag: c5b5f7f3-7277-492d-a5f7-ecfec08b5640
+		summarizeBy: sum
+		sourceColumn: diferenca_score_custo_beneficio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column elegivel_scouting
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a6dab572-43d5-445c-866a-e38697ebcbb8
+		summarizeBy: none
+		sourceColumn: elegivel_scouting
+
+		annotation SummarizationSetBy = Automatic
+
+	column elegivel_scouting_v2
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 09f084bc-818a-4f7a-bfd9-e37aba946a1a
+		summarizeBy: none
+		sourceColumn: elegivel_scouting_v2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_comparacao_metodologia = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_comparacao_metodologia = Fonte{[Schema="analytics",Item="vw_comparacao_metodologia"]}[Data]
+				in
+				    analytics_vw_comparacao_metodologia
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

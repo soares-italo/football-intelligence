@@ -1,0 +1,24 @@
+﻿ID_Regra,Descricao,Status
+RN001,Preservar os arquivos originais da Bronze,Definida - implementação pendente
+RN002,Não substituir valores monetários ausentes por zero,Definida - implementação pendente
+RN003,Utilizar a equipe histórica nas análises de desempenho,Definida - implementação pendente
+RN004,Separar transferências posteriores à data de referência,Definida - implementação pendente
+RN005,Definir atividade recente com base em participações,Definida - implementação pendente
+RN006,Calcular idade conforme a data de referência,Definida - implementação pendente
+RN007,Comparar jogadores por posição e período,Definida - implementação pendente
+RN008,Definir minutagem mínima para o ranking,Definida - implementação pendente
+RN009,Diferenciar clubes de seleções nacionais,Definida - implementação pendente
+RN010,Não confundir valor de mercado com custo de contratação,Definida - implementação pendente
+RN011,Preservar valores nulos quando justificados,Definida - implementação pendente
+RN012,Informar a cobertura dos indicadores financeiros,Definida - implementação pendente
+RN013,Complementar equipes com registros históricos,Definida - implementação pendente
+RN014,Preservar os identificadores originais,Definida - implementação pendente
+RN015,Classificar situações especiais de carreira,Definida - implementação pendente
+RN016,Priorizar nomes do cadastro principal,Definida - implementação pendente
+RN017,Preservar variações históricas dos nomes,Definida - implementação pendente
+RN018,Não excluir automaticamente registros órfãos,Definida - implementação pendente
+RN019,Garantir unicidade das transferências,Definida - implementação pendente
+RN020,Utilizar 06/07/2026 como referência analítica inicial,Definida - implementação pendente
+RN021,Não utilizar colunas totalmente vazias no MVP,Definida - implementação pendente
+RN022,Validar domínios e tipos antes das conversões,Definida - implementação pendente
+RN023,Registrar inconsistências encontradas durante o ETL,Definida - implementação pendente

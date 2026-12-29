@@ -1,0 +1,19 @@
+﻿Codigo,Categoria,Descricao,Versao
+MET001,Contexto competitivo,Somente competicoes domestic_league,2.0
+MET002,Periodo,Ultimos 12 meses ate a referencia,2.0
+MET003,Minutagem,Minimo de 900 minutos em ligas,2.0
+MET004,Normalizacao,Percentis com tratamento de empates,2.0
+MET005,Grupo de referencia,Subposicao com fallback por posicao,2.0
+MET006,Score ofensivo,"40% gols/90, 40% assistencias/90, 20% minutagem",2.0
+MET007,Score de mercado,Percentil da valorizacao em 12 meses,2.0
+MET008,Custo-beneficio,Participacoes em gols/90 por milhao de euros em valor de mercado,2.0
+MET009,Score de adequacao,70% ofensivo e 30% custo-beneficio,2.0
+MET010,Principal liga,Competicao com maior minutagem,2.0
+MET011,Limitacao esportiva,Nao mede qualidade esportiva completa,2.0
+MET012,Limitacao financeira,Valor de mercado nao representa custo efetivo de contratacao,2.0
+MET013,Nivel competitivo,Nao ajustado por forca das ligas,2.0
+MET014,Sobreposicao de indicadores,Producao ofensiva influencia dois scores,2.0
+MET015,Natureza do modelo,"Modelo descritivo, nao preditivo",2.0
+MET016,Cenario Bahia,Simulacao academica e de portfolio,2.0
+MET017,Atributos cadastrais,Dados do cadastro nao necessariamente representam a situacao historica exata,2.0
+MET018,Comparacao entre versoes,Percentis recalculados em populacoes distintas; nao equivalem a evolucao real,2.0

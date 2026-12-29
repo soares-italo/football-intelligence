@@ -1,0 +1,139 @@
+table f_desempenho_temporada
+	lineageTag: 56e02488-d04e-49bc-9091-63b46e1078e5
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1be0ceb3-bfab-41a5-acba-2a85b92a60cc
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		formatString: 0
+		lineageTag: d328cfda-cbba-42a7-b544-fbfb0bd7f30f
+		summarizeBy: sum
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: 04b6eeb7-48b6-4823-8a48-2f6c6802b482
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e0d0d07-be4d-4ec7-bae7-b2c3cbea4da7
+		summarizeBy: sum
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column aparicoes
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d90850f-9550-4dda-8a7d-d99eafeffbc7
+		summarizeBy: sum
+		sourceColumn: aparicoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column partidas
+		dataType: int64
+		formatString: 0
+		lineageTag: d5df2ab8-082d-4e54-845c-fe6b9ff201ed
+		summarizeBy: sum
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutos
+		dataType: double
+		lineageTag: 430122ab-4c70-4340-ab47-94f1a68369ff
+		summarizeBy: sum
+		sourceColumn: minutos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols
+		dataType: double
+		lineageTag: 1108acac-eec6-49fe-b64e-995649df36b4
+		summarizeBy: sum
+		sourceColumn: gols
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias
+		dataType: double
+		lineageTag: 373455b3-5c94-411e-8588-567e4f5438bd
+		summarizeBy: sum
+		sourceColumn: assistencias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amarelos
+		dataType: double
+		lineageTag: 77558de9-ce94-464b-9a39-6611a16311c9
+		summarizeBy: sum
+		sourceColumn: amarelos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vermelhos
+		dataType: double
+		lineageTag: 811bb48b-9da1-4b28-90ed-8643e717383f
+		summarizeBy: sum
+		sourceColumn: vermelhos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gols_90
+		dataType: double
+		lineageTag: dbd54970-031d-4c24-a6ac-8bfb6a2ab41e
+		summarizeBy: sum
+		sourceColumn: gols_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column assistencias_90
+		dataType: double
+		lineageTag: e00004ac-ac0b-4958-9347-689d383863a2
+		summarizeBy: sum
+		sourceColumn: assistencias_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_desempenho_temporada = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    analytics_vw_desempenho_temporada = Fonte{[Schema="analytics",Item="vw_desempenho_temporada"]}[Data]
+				in
+				    analytics_vw_desempenho_temporada
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

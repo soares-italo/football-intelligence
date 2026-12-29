@@ -1,0 +1,109 @@
+table d_competicoes
+	lineageTag: 3a9294a9-c87e-4e1a-a9f6-92d799e5b8bb
+
+	column competition_id
+		dataType: string
+		lineageTag: 5c322dd9-3a8b-4b93-ba28-5b290a0700ee
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 3ec4bd7e-9e92-4335-8b23-ad681c5f45e1
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_code
+		dataType: string
+		lineageTag: 7d040035-1879-4563-808e-431f2a61e7d6
+		summarizeBy: none
+		sourceColumn: competition_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 8b84bb80-82aa-49da-aff1-9d77f05d5d2e
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_type
+		dataType: string
+		lineageTag: 55a24c3d-49f6-4fa4-96c6-5b9485e91794
+		summarizeBy: none
+		sourceColumn: sub_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: double
+		lineageTag: ab3d367c-4834-4f4b-9f8f-9723d2a6d9a6
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country_name
+		dataType: string
+		lineageTag: 28ce21d0-765a-4df0-9459-b01b7037ca56
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column confederation
+		dataType: string
+		lineageTag: 8d0c8ba9-4031-4c31-b546-3e92d7cc4b17
+		summarizeBy: none
+		sourceColumn: confederation
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_clubs
+		dataType: double
+		lineageTag: 09b848cc-63ba-42dc-8634-806d957a7184
+		summarizeBy: none
+		sourceColumn: total_clubs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cadastro_completo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 65748587-0b28-41ac-95b4-041cfa460eda
+		summarizeBy: none
+		sourceColumn: cadastro_completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column origem_cadastro
+		dataType: string
+		lineageTag: 2bacb6f3-2135-436b-a3f9-dbc4e3081fb3
+		summarizeBy: none
+		sourceColumn: origem_cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_competicoes = m
+		mode: import
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5432", "football_intelligence"),
+				    gold_dim_competicoes = Fonte{[Schema="gold",Item="dim_competicoes"]}[Data]
+				in
+				    gold_dim_competicoes
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

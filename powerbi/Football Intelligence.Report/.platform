@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Football Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "362dc1b0-b6e0-4931-82e5-bbc5f089ad4e"
+  }
+}
