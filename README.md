@@ -1,26 +1,62 @@
-# Football Intelligence
+# ⚽ Football Intelligence
 
-Projeto de engenharia analítica e scouting de futebol, com pipeline Python, PostgreSQL e relatório Power BI em PBIP.
+Projeto de Engenharia e Análise de Dados aplicada ao futebol, desenvolvido para transformar grandes volumes de informações sobre jogadores, clubes, competições e partidas em análises estruturadas e indicadores que apoiam a tomada de decisão.
 
-## Estrutura
+A solução integra Python, PostgreSQL e Power BI, utilizando uma arquitetura de dados baseada no padrão Medallion (Bronze, Silver e Gold), além de uma camada analítica dedicada ao scouting de jogadores.
 
-- `src/`: ETL Bronze/Silver/Gold, indicadores e regras de scouting.
+## 🏗️ Arquitetura do Projeto
+
+O fluxo de dados percorre as seguintes etapas:
+
+1. **Fontes de dados:** conjunto de dados Football Data from Transfermarkt, disponibilizado no Kaggle.
+2. **Processamento:** utilização de Python para exploração, tratamento, limpeza e integração dos dados.
+3. **Arquitetura Medallion:** organização do processamento em três camadas:
+   - Bronze: dados brutos.
+   - Silver: dados tratados e integrados.
+   - Gold: dados preparados para consumo analítico.
+4. **Armazenamento e modelagem:** PostgreSQL, com schemas e views analíticas.
+5. **Visualização:** Power BI, com modelagem dimensional, relacionamentos e medidas DAX.
+6. **Scouting Analytics:** aplicação de critérios de elegibilidade, pontuação e comparação de jogadores.
+
+## 📁 Estrutura do Repositório
+
+- `src/`: scripts Python de ETL, indicadores e regras de scouting.
 - `sql/`: criação de schemas e objetos analíticos no PostgreSQL.
-- `data/bronze/`, `data/silver/`, `data/gold/`: pastas esperadas pelo pipeline; somente `.gitkeep` é versionado, os CSVs ficam fora do repositório.
-- `docs/`: dicionário de dados, metodologia V2 e regras de negócio selecionados.
-- `notebooks/`: exploração inicial sem outputs embutidos.
-- `powerbi/`: projeto PBIP/PBIR, modelo semântico TMDL e tema.
+- `data/bronze/`, `data/silver/` e `data/gold/`: diretórios utilizados pelas etapas do pipeline. Os arquivos de dados não são versionados.
+- `docs/`: dicionário de dados, metodologia Scouting V2 e regras de negócio.
+- `notebooks/`: exploração inicial dos dados, sem outputs embutidos.
+- `powerbi/`: projeto PBIP/PBIR, modelo semântico TMDL e tema visual.
 - `logs/`: arquivos gerados durante as execuções.
 
-## Origem e licença dos dados
+## 🛠️ Tecnologias
 
-Os CSVs usados no projeto vieram do dataset [Football Data from Transfermarkt no Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores), publicado por David Cariboo. A página do Kaggle identifica o dataset como **CC0 1.0** e informa que os dados foram extraídos do site Transfermarkt. Os CSVs de origem e as camadas Bronze, Silver e Gold não estão incluídos neste repositório.
+- Python — exploração, tratamento e processamento de dados.
+- Pandas — manipulação e transformação de dados.
+- SQL — consultas e estruturação de dados.
+- PostgreSQL — armazenamento e consultas analíticas.
+- Power BI — modelagem semântica e visualização.
+- DAX — desenvolvimento de medidas e indicadores.
+- Medallion Architecture — organização das etapas de processamento.
 
-A indicação CC0 é a licença declarada na página do dataset; ela não resolve, por si só, eventuais direitos ou condições aplicáveis à fonte subjacente. Verifique esses termos antes de redistribuir os dados. Este projeto não automatiza o download: para reproduzir a pipeline, obtenha uma cópia autorizada e registre a versão, a data de captura e os checksums.
+## 📊 Scouting Analytics
 
-## Ambiente Python
+O projeto inclui o desenvolvimento do Scouting Engine V2, uma abordagem analítica para avaliação e comparação de jogadores.
 
-O ambiente local de desenvolvimento foi criado com Python 3.15.2; a compatibilidade com outras versões não foi verificada.
+A metodologia considera critérios de elegibilidade, indicadores de desempenho e pontuações para apoiar a identificação de atletas com características compatíveis com os critérios definidos.
+
+Entre os recursos desenvolvidos estão:
+
+- Critérios de elegibilidade de jogadores.
+- Avaliação e pontuação de atletas.
+- Comparação entre jogadores.
+- Identificação de potenciais nomes para análise e observação.
+- Estruturação de candidatos e shortlist para uma simulação de recrutamento.
+
+A análise de recrutamento é uma aplicação demonstrativa da metodologia e não representa uma recomendação oficial de qualquer clube.
+
+## ⚙️ Ambiente Python
+
+O ambiente local de desenvolvimento foi criado com Python 3.15.2. A compatibilidade com outras versões ainda não foi validada.
 
 No PowerShell, a partir da raiz do projeto:
 
@@ -32,13 +68,15 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edite `.env` localmente com as credenciais do PostgreSQL. **Nunca publique `.env` ou credenciais.** `.env.example` contém apenas valores ilustrativos.
+Edite o arquivo `.env` localmente com as credenciais de acesso ao PostgreSQL.
 
-## Dados e pipeline
+**Importante:** nunca publique o arquivo `.env` ou credenciais. O `.env.example` contém apenas valores ilustrativos.
 
-O pipeline espera os arquivos de origem em `data/bronze/`; os diretórios Silver e Gold são gerados/atualizados pelos scripts. As pastas de dados contêm apenas arquivos `.gitkeep` neste repositório.
+## 🔄 Execução do Pipeline
 
-Execute os estágios na ordem abaixo, a partir da raiz:
+O pipeline espera que os arquivos de origem estejam disponíveis em `data/bronze/`. As camadas Silver e Gold são geradas ou atualizadas durante o processamento.
+
+Execute os estágios na seguinte ordem, a partir da raiz do projeto:
 
 ```powershell
 python src\main.py
@@ -49,41 +87,67 @@ python src\scouting_engine.py
 python src\scouting_refinamento.py
 ```
 
-Para carregar os CSVs Gold no PostgreSQL, configure `.env` e execute:
+Para carregar os arquivos Gold no PostgreSQL, configure o `.env` e execute:
 
 ```powershell
 python src\load_postgresql.py
 ```
 
-O loader cria os schemas necessários. Revise o banco de destino antes da carga; não execute scripts SQL de finalização em um banco que não seja o ambiente pretendido.
+O loader cria os schemas necessários. Antes da execução, revise o banco de destino e confirme que está utilizando o ambiente correto.
 
-## Power BI
+## 📈 Power BI
 
-### Dashboard Power BI
+O relatório foi desenvolvido no Power BI Desktop e está mantido neste repositório no formato PBIP, acompanhado do modelo semântico TMDL.
 
-Relatório desenvolvido no Power BI Desktop, mantido neste repositório em formato PBIP. O recurso **Publicar na Web** está desabilitado pela organização; por isso, não há link público para o relatório interativo.
+O projeto possui três páginas:
 
-#### 01 — Overview
+### 01 — Overview
+
+Visão geral da base de dados, com indicadores sobre jogadores, clubes e competições.
 
 ![Dashboard 01 — Overview](images/dashboards/01%20-%20Overview.png)
 
-#### 02 — Player Analytics
+### 02 — Player Analytics
+
+Análise de desempenho dos jogadores por meio de indicadores estatísticos, permitindo explorar características individuais e comparar atletas.
 
 ![Dashboard 02 — Player Analytics](images/dashboards/02%20-%20Player%20Analytics.png)
 
-#### 03 — Scouting Intelligence
+### 03 — Scouting Intelligence
+
+Análise orientada ao scouting, reunindo critérios de elegibilidade, métricas e pontuações para avaliação e comparação de jogadores.
 
 ![Dashboard 03 — Scouting Intelligence](images/dashboards/03%20-%20Scouting%20Intelligence.png)
 
-A visualização interativa depende do Power BI Desktop e de acesso autorizado ao ambiente e às fontes de dados. Os arquivos PBIP/PBIR não substituem essa validação.
+**Demonstração em vídeo:** o link será adicionado quando a gravação estiver disponível.
 
-**Demonstração em vídeo:** espaço reservado; o vídeo será vinculado aqui quando estiver disponível.
+O recurso Publicar na Web está desabilitado pela organização, portanto não há um link público para acesso ao relatório interativo. A visualização depende do Power BI Desktop e de acesso autorizado às fontes de dados.
 
-O PBIX não está incluído; o PBIP é o formato mantido neste repositório.
+O arquivo PBIX não está incluído. O formato mantido no repositório é o PBIP.
 
+## 📚 Origem e Licença dos Dados
 
-## Publicação e licenças
+Os dados utilizados no projeto são provenientes do dataset [Football Data from Transfermarkt, disponível no Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores), publicado por David Cariboo.
 
-Dados, `.venv`, segredos, logs gerados, cache local do Power BI e arquivos PBIX são excluídos pelo `.gitignore`. Armazene snapshots de dados em um serviço externo versionado (por exemplo, object storage ou DVC com remote), com manifest de checksums e instruções de obtenção.
+A página do Kaggle identifica o dataset como CC0 1.0 e informa que os dados foram extraídos do site Transfermarkt.
 
-Nenhuma licença de código foi definida neste projeto. A licença CC0 indicada pelo Kaggle refere-se ao dataset publicado naquela página; não redistribuímos os dados neste repositório. Confirme os termos pertinentes antes de publicar qualquer snapshot de dados.
+Os arquivos CSV originais e as camadas Bronze, Silver e Gold não estão incluídos neste repositório.
+
+A licença CC0 indicada na página do Kaggle não resolve, por si só, eventuais direitos ou condições aplicáveis à fonte subjacente. É necessário verificar os termos pertinentes antes de redistribuir os dados.
+
+O projeto não automatiza o download da base. Para reproduzir o pipeline, obtenha uma cópia autorizada dos dados e registre sua versão, data de captura e checksums.
+
+## 🔒 Publicação e Segurança
+
+Os seguintes arquivos e diretórios são excluídos do versionamento:
+
+- Dados brutos e processados.
+- Ambiente virtual `.venv`.
+- Arquivos de credenciais e segredos.
+- Logs gerados durante a execução.
+- Cache local do Power BI.
+- Arquivos PBIX.
+
+Nenhuma licença de código foi definida para este projeto. A licença CC0 indicada pelo Kaggle refere-se ao dataset publicado naquela página, não ao código desenvolvido neste repositório.
+
+A reprodução completa do ambiente e a atualização das fontes de dados dependem de configuração local e validação do ambiente de execução.
